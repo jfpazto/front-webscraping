@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Scraping de Productos</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="lex-web-ui-container"></div>
+    <!-- AWS SDK y Lex Web UI -->
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.814.0.min.js"></script>
+    <script src="/lex-web-ui-loader.min.js"></script>
+    <!-- Configuración del chatbot -->
+    <script>
+      window.lexWebUi = {
+        cognito: {
+          poolId: 'us-east-1:67de52a1-6e6e-4b93-a8cd-50df2a1498fa',
+          region: 'us-east-1'
+        },
+        lex: {
+          botName: 'ConsultaProductosMarketScraping',
+          botAliasId: 'TSTALIASID', // :apuntando_hacia_la_izquierda: Usa aquí el ID real
+          localeId: 'es_419',
+          region: 'us-east-1'
+        },
+        ui: {
+          parentElementId: 'lex-web-ui-container'
+        }
+      };
+    </script>
+    <!-- React app -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
